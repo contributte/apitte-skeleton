@@ -64,6 +64,13 @@
   "prefer-stable": true,
   "minimum-stability": "dev",
   "config": {
+    "audit": {
+      "ignore": {
+        "PKSA-qz5h-s97t-93cd": "No patched apitte release available.",
+        "PKSA-y7t4-gb29-t6xq": "No patched apitte release available.",
+        "PKSA-7fp1-zqng-d624": "No patched apitte release available."
+      }
+    },
     "allow-plugins": {
       "composer/package-versions-deprecated": true,
       "dealerdirect/phpcodesniffer-composer-installer": true
