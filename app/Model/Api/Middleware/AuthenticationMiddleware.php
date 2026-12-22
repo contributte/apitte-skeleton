@@ -36,8 +36,10 @@ class AuthenticationMiddleware implements IMiddleware
 
 	protected function isWhitelisted(ServerRequestInterface $request): bool
 	{
+		$path = $request->getUri()->getPath();
+
 		foreach (self::WHITELIST_PATHS as $whitelist) {
-			if (str_starts_with($request->getUri()->getPath(), $whitelist)) {
+			if ($path === $whitelist || str_starts_with($path, $whitelist . '/')) {
 				return true;
 			}
 		}

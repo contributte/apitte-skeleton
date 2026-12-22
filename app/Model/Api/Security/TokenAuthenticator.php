@@ -43,7 +43,10 @@ class TokenAuthenticator extends AbstractAuthenticator
 
 	private function tryQuery(ServerRequestInterface $request): ?string
 	{
-		return $request->getQueryParams()[self::QUERY_TOKEN] ?? null;
+		$token = $request->getQueryParams()[self::QUERY_TOKEN] ?? null;
+
+		// Query parameter could be also an array (e.g. ?_access_token[]=foo)
+		return is_string($token) ? $token : null;
 	}
 
 }
