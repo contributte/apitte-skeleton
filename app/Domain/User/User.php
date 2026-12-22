@@ -130,6 +130,11 @@ class User extends AbstractEntity
 		return $this->state === self::STATE_ACTIVATED;
 	}
 
+	public function isBlocked(): bool
+	{
+		return $this->state === self::STATE_BLOCKED;
+	}
+
 	public function getName(): string
 	{
 		return $this->name;
