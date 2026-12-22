@@ -26,6 +26,7 @@ class UsersOneController extends BaseV1Controller
 	#[Apitte\OpenApi('summary: Get user by email.')]
 	#[Apitte\Path('/email')]
 	#[Apitte\Method('GET')]
+	#[Apitte\RequestParameter(name: 'email', type: 'string', in: 'query', description: 'User e-mail')]
 	public function byEmail(ApiRequest $request): UserResDto
 	{
 		try {
@@ -40,6 +41,7 @@ class UsersOneController extends BaseV1Controller
 	#[Apitte\OpenApi('summary: Get user by id.')]
 	#[Apitte\Path('/{id}')]
 	#[Apitte\Method('GET')]
+	#[Apitte\RequestParameter(name: 'id', type: 'int', in: 'path', description: 'User ID')]
 	public function byId(ApiRequest $request): UserResDto
 	{
 		try {
