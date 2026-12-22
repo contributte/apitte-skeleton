@@ -32,12 +32,6 @@ services:
 		factory: Symfony\Component\Serializer\Mapping\Loader\AttributeLoader()
 		autowired: false
 
-	symfony.serializer.annotationReader:
-		factory: Doctrine\Common\Annotations\AnnotationReader
-		autowired: false
-		setup:
-			- addGlobalIgnoredName(phpcsSuppress)
-
 	## Validator =============
 	symfony.validator:
 		type: Symfony\Component\Validator\Validator\ValidatorInterface

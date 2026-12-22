@@ -9,7 +9,6 @@ extensions:
 
 	nettrine.migrations: Nettrine\Migrations\DI\MigrationsExtension
 	nettrine.fixtures: Nettrine\Fixtures\DI\FixturesExtension
-	nettrine.cache: Nettrine\Cache\DI\CacheExtension
 
 nettrine.dbal:
 	debug:
@@ -29,6 +28,7 @@ nettrine.orm:
 		default:
 			connection: default
 			entityManagerDecoratorClass: App\Model\Database\EntityManagerDecorator
+			lazyNativeObjects: true
 			autoGenerateProxyClasses: %debugMode%
 			mapping:
 				App\Domain:
