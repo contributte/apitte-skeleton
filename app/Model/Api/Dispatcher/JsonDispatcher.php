@@ -15,6 +15,9 @@ use Apitte\Core\Schema\Endpoint;
 use Apitte\Core\Schema\EndpointRequestBody;
 use Nette\Utils\Json;
 use Symfony\Component\Serializer\Exception\ExtraAttributesException;
+use Symfony\Component\Serializer\Exception\MissingConstructorArgumentsException;
+use Symfony\Component\Serializer\Exception\UnexpectedValueException;
+use Symfony\Component\Serializer\Exception\UnsupportedFormatException;
 use Symfony\Component\Serializer\SerializerInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Throwable;
@@ -100,6 +103,14 @@ class JsonDispatcher extends ApitteJsonDispatcher
 		} catch (ExtraAttributesException $e) {
 			throw ValidationException::create()
 				->withMessage($e->getMessage());
+		} catch (UnsupportedFormatException $e) {
+			// Misconfigured serializer, not a client error
+			throw $e;
+		} catch (UnexpectedValueException | MissingConstructorArgumentsException $e) {
+			// Malformed JSON or values of wrong type
+			throw ClientErrorException::create()
+				->withMessage('Invalid request body')
+				->withPrevious($e);
 		}
 
 		// Try to validate entity only if its enabled
