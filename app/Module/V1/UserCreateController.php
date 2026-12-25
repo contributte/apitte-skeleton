@@ -3,12 +3,14 @@
 namespace App\Module\V1;
 
 use Apitte\Core\Annotation\Controller as Apitte;
+use Apitte\Core\Exception\Api\ClientErrorException;
 use Apitte\Core\Exception\Api\ServerErrorException;
 use Apitte\Core\Http\ApiRequest;
 use Apitte\Core\Http\ApiResponse;
 use App\Domain\Api\Facade\UsersFacade;
 use App\Domain\Api\Request\CreateUserReqDto;
 use Doctrine\DBAL\Exception\DriverException;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Nette\Http\IResponse;
 
 #[Apitte\Path('/users')]
@@ -37,6 +39,11 @@ class UserCreateController extends BaseV1Controller
 
 			return $response->withStatus(IResponse::S201_Created)
 				->withHeader('Content-Type', 'application/json');
+		} catch (UniqueConstraintViolationException $e) {
+			throw ClientErrorException::create()
+				->withMessage('User already exists')
+				->withCode(IResponse::S409_Conflict)
+				->withPrevious($e);
 		} catch (DriverException $e) {
 			throw ServerErrorException::create()
 				->withMessage('Cannot create user')
