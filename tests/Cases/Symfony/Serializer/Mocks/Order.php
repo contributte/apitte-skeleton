@@ -2,7 +2,7 @@
 
 namespace Tests\Cases\Symfony\Serializer\Mocks;
 
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 class Order
 {
