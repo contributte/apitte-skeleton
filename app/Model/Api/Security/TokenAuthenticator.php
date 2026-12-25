@@ -31,7 +31,14 @@ class TokenAuthenticator extends AbstractAuthenticator
 		}
 
 		// Lookup user in DB
-		return $this->em->getRepository(User::class)->findOneBy(['apikey' => $token]);
+		$user = $this->em->getRepository(User::class)->findOneBy(['apikey' => $token]);
+
+		// Blocked users are not allowed to use API
+		if ($user === null || $user->isBlocked()) {
+			return null;
+		}
+
+		return $user;
 	}
 
 	private function tryHeader(ServerRequestInterface $request): ?string
